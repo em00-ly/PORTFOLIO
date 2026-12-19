@@ -144,3 +144,74 @@ p  { margin: 0 0 16px; }
 @media (prefers-reduced-motion: reduce) {
     .stars, .skill-box { animation: none; }
 }
+
+/* ====== MOVING SKILLS BAR (About Me) ====== */
+.marquee {
+    overflow: hidden;
+    margin: 4px 0 20px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(110, 100, 230, 0.35);
+    border-bottom: 1px solid rgba(110, 100, 230, 0.35);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 40px;
+    padding-right: 40px;
+}
+
+.marquee-group span {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #fff;
+}
+
+.marquee-group span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-right: 14px;
+    border-radius: 50%;
+    background: #ffc83d;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+}
+
+/* ====== ABOUT ME TEXT (bold, bright) ====== */
+.about-text {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.2px;
+}
+
+/* Centered, 3-line version of the second About Me paragraph */
+.about-center {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .about-center .line-break { display: none; }
+}
